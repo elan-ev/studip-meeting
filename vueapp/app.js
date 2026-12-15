@@ -5,6 +5,7 @@ import $ from 'jquery';
 import router from "./router";
 import store from "./store";
 import "./public-path";
+import studipReady from "./common/studip-ready";
 
 import { ERROR_COMMIT } from "./store/actions.type";
 import ApiService from "./common/api.service";
@@ -28,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const app = createApp({
             render: () => h(App)
         });
+        app.directive('studip-ready', studipReady);
         app.use(store);
         app.use(router);
 

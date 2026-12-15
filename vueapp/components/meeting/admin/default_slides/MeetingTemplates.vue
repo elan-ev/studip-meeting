@@ -1,15 +1,9 @@
 <template>
     <div>
-        <fieldset v-for="(template, page) in templates" ref="template" :key="parseInt(page, 10)" class="collapsable"
+        <fieldset v-studip-ready v-for="(template, page) in templates" ref="template" :key="parseInt(page, 10)" class="collapsable"
             :class="{collapsed: !isLastTemplate(page)}">
-            <legend
-                tabindex="0"
-                role="button"
-                :aria-label="$gettext('Vorlage') + ` ${ page }`"
-                :aria-expanded="isLastTemplate(page)"
-                v-on="fieldsetHandlers"
-            >
-                {{ $gettext($gettext('%{ page }. Vorlage'), {page}) }}
+            <legend>
+                <span>{{ $gettext($gettext('%{ page }. Vorlage'), {page}) }}</span>
             </legend>
             <table class="default collapsable meetings-default-slides-settings">
                 <thead>
@@ -90,8 +84,6 @@
 </template>
 
 <script>
-import { a11y } from '@/common/a11y.mixins'
-
 import {
     DEFAULT_SLIDE_TEMPLATE_READ,
     DEFAULT_SLIDE_TEMPLATE_DELETE,
@@ -103,7 +95,6 @@ import {
 import DefaultSlidePreviewDialog from "@meeting/admin/default_slides/DefaultSlidePreviewDialog";
 export default {
     name: 'meeting-templates',
-    mixins: [a11y],
     components: {
         DefaultSlidePreviewDialog,
     },

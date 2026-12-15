@@ -20,10 +20,10 @@
                     {{ $gettext('Es gibt keine Server für dieses Konferenzsystem, bitte wählen Sie ein anderes Konferenzsystem') }}
                 </MessageBox>
 
-                <form class="default" @keyup="roomFormSubmit($event)" style="position: relative">
-                    <fieldset id="room_settings_section">
+                <form class="collapsable default" @keyup="roomFormSubmit($event)" style="position: relative">
+                    <fieldset v-studip-ready id="room_settings_section">
                         <legend>
-                            {{ $gettext('Raumeinstellung') }}
+                            <span>{{ $gettext('Raumeinstellung') }}</span>
                         </legend>
                         <label>
                             <span class="required">
@@ -57,15 +57,10 @@
                         </label>
                     </fieldset>
 
-                    <fieldset id="server_settings_section"  class="collapsable" :class="{collapsed: !isAddRoom}"
+                    <fieldset v-studip-ready id="server_settings_section"  class="collapsable" :class="{collapsed: !isAddRoom}"
                         v-if="show_server_settings_section">
-                        <legend
-                            tabindex="0"
-                            role="button"
-                            :aria-label="$gettext('Konferenzsystem Sektion')"
-                            :aria-expanded="isAddRoom"
-                            v-on="fieldsetHandlers">
-                            {{ $gettext('Konferenzsystem') }}
+                        <legend>
+                            <span>{{ $gettext('Konferenzsystem') }}</span>
                         </legend>
 
                         <label v-if="Object.keys(config).length > 1">
@@ -160,18 +155,13 @@
                         </label>
                     </fieldset>
 
-                    <fieldset id="roomsize_settings_section" class="collapsable"
+                    <fieldset v-studip-ready id="roomsize_settings_section" class="collapsable"
                             v-if="room['driver'] && Object.keys(config[room['driver']]).includes('features')
                                 && Object.keys(config[room['driver']]['features']).includes('create')
                                 && Object.keys(config[room['driver']]['features']['create']).includes('roomsize')
                                 && Object.keys(config[room['driver']]['features']['create']['roomsize']).length">
-                        <legend
-                            tabindex="0"
-                            role="button"
-                            :aria-label="$gettext('Raumgröße und Voreinstellungen Sektion')"
-                            aria-expanded="true"
-                            v-on="fieldsetHandlers"
-                            v-text="$gettext('Raumgröße und Voreinstellungen')">
+                        <legend>
+                            <span>{{ $gettext('Raumgröße und Voreinstellungen') }}</span>
                         </legend>
                         <template v-if="has_server_presets">
                             <label>
@@ -197,14 +187,9 @@
                         </template>
                     </fieldset>
 
-                    <fieldset id="recording_settings_section" class="collapsable collapsed" v-if="show_recording_settings_section">
-                        <legend
-                            tabindex="0"
-                            role="button"
-                            :aria-label="$gettext('Aufzeichnung Sektion')"
-                            aria-expanded="false"
-                            v-on="fieldsetHandlers"
-                            v-text="$gettext('Aufzeichnung')">
+                    <fieldset v-studip-ready id="recording_settings_section" class="collapsable collapsed" v-if="show_recording_settings_section">
+                        <legend>
+                            <span>{{ $gettext('Aufzeichnung') }}</span>
                         </legend>
                         <template v-for="(feature, index) in config[room['driver']]['features']['record']['record_setting']" :key="index">
                             <MeetingAddLabelItem :ref="feature['name']" :room="room" :feature="feature" :maxDuration="maxDuration"
@@ -215,14 +200,9 @@
                         </template>
                     </fieldset>
 
-                    <fieldset v-if="room['driver']" id="privacy_settings_section" class="collapsable collapsed">
-                        <legend
-                            tabindex="0"
-                            role="button"
-                            :aria-label="$gettext('Berechtigungen Sektion')"
-                            aria-expanded="false"
-                            v-on="fieldsetHandlers"
-                            v-text="$gettext('Berechtigungen')">
+                    <fieldset v-studip-ready v-if="room['driver']" id="privacy_settings_section" class="collapsable collapsed">
+                        <legend>
+                            <span>{{ $gettext('Berechtigungen') }}</span>
                         </legend>
                         <label>
                             <input type="checkbox"
@@ -256,14 +236,9 @@
                         </template>
                     </fieldset>
 
-                    <fieldset id="group_settings_section" class="collapsable collapsed" v-if="room['driver'] && Object.keys(course_groups).length">
-                        <legend
-                            tabindex="0"
-                            role="button"
-                            :aria-label="$gettext('Gruppenraum Sektion')"
-                            aria-expanded="false"
-                            v-on="fieldsetHandlers"
-                            v-text="$gettext('Gruppenraum')">
+                    <fieldset v-studip-ready id="group_settings_section" class="collapsable collapsed" v-if="room['driver'] && Object.keys(course_groups).length">
+                        <legend>
+                            <span>{{ $gettext('Gruppenraum') }}</span>
                         </legend>
 
                         <label>
@@ -281,33 +256,23 @@
                         </label>
                     </fieldset>
 
-                    <fieldset id="extended_settings_section" class="collapsable collapsed"
+                    <fieldset v-studip-ready id="extended_settings_section" class="collapsable collapsed"
                             v-if="room['driver'] && Object.keys(config[room['driver']]).includes('features')
                                 && Object.keys(config[room['driver']]['features']).includes('create')
                                 && Object.keys(config[room['driver']]['features']['create']).includes('extended_setting')
                                 && Object.keys(config[room['driver']]['features']['create']['extended_setting']).length">
-                        <legend
-                            tabindex="0"
-                            role="button"
-                            :aria-label="$gettext('Erweiterte Einstellungen Sektion')"
-                            aria-expanded="false"
-                            v-on="fieldsetHandlers"
-                            v-text="$gettext('Erweiterte Einstellungen')">
+                        <legend>
+                            <span>{{ $gettext('Erweiterte Einstellungen') }}</span>
                         </legend>
                         <template v-for="(feature, index) in config[room['driver']]['features']['create']['extended_setting']" :key="index">
                             <MeetingAddLabelItem :ref="feature['name']" :room="room" :feature="feature" />
                         </template>
                     </fieldset>
 
-                    <fieldset id="presentation_sildes_section" class="collapsable collapsed"
+                    <fieldset v-studip-ready id="presentation_sildes_section" class="collapsable collapsed"
                         v-if="hasPresentationSetting !== false">
-                        <legend
-                            tabindex="0"
-                            role="button"
-                            :aria-label="$gettext('Präsentationsfolien Sektion')"
-                            aria-expanded="false"
-                            v-on="fieldsetHandlers"
-                            v-text="$gettext('Präsentationsfolien')">
+                        <legend>
+                            <span>{{ $gettext('Präsentationsfolien') }}</span>
                         </legend>
                         <template v-if="hasPresentationSetting === 'all' || hasPresentationSetting === 'setting'">
                             <template v-for="(feature, index) in config[room['driver']]['features']['create']['presentation_sildes']" :key="index">
@@ -347,7 +312,6 @@
 <script>
 import { mapGetters } from "vuex";
 import store from "@/store";
-import { a11y } from '@/common/a11y.mixins'
 import MeetingAddLabelItem from "@meeting/add/MeetingAddLabelItem";
 import MeetingFolderTable from "@meeting/folders/MeetingFolderTable";
 
@@ -363,8 +327,6 @@ export default {
     name: "MeetingAdd",
 
     props: ['room'],
-
-    mixins: [a11y],
 
     components: {
         MeetingAddLabelItem,
@@ -842,7 +804,8 @@ export default {
                 JSON.parse(this.room['features']['record']) == true && this.auto_starts_recording)
             {
                 if ($('#privacy_settings_section').hasClass('collapsed')) {
-                    $('#privacy_settings_section').removeClass('collapsed');
+                    $('#privacy_settings_section').removeClass('collapsed')
+                        .find('> legend > button.fieldset-toggle').attr('aria-expanded', 'true');
                 }
                 return true;
             }
@@ -860,7 +823,8 @@ export default {
                 if (this.printRoomStartWarning()) {
                     // Make sure the Privacy fieldset is expanded.
                     if ($('#privacy_settings_section').hasClass('collapsed')) {
-                        $('#privacy_settings_section').removeClass('collapsed');
+                        $('#privacy_settings_section').removeClass('collapsed')
+                            .find('> legend > button.fieldset-toggle').attr('aria-expanded', 'true');
                     }
 
                     // TODO: $children ersetzen
