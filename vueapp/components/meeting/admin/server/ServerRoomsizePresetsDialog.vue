@@ -18,14 +18,9 @@
                 </MessageBox>
 
                 <form class="default" @submit.prevent>
-                    <fieldset v-for="(pdata, pindex) in server_presets" :key="pindex" class="collapsable collapsed">
-                        <legend
-                            tabindex="0"
-                            role="button"
-                            aria-expanded="false"
-                            ref="fieldsets"
-                            v-on="fieldsetHandlers">
-                            {{ pdata.presetName ? pdata.presetName : $gettext('Voreinstellung') }}
+                    <fieldset v-studip-ready ref="fieldsets" v-for="(pdata, pindex) in server_presets" :key="pindex" class="collapsable collapsed">
+                        <legend>
+                            <span>{{ pdata.presetName ? pdata.presetName : $gettext('Voreinstellung') }}</span>
                         </legend>
                         <label v-for="(option, dindex) in driver_presets" :key="dindex">
                             <template v-if="(option.value === true || option.value === false)">
@@ -90,12 +85,11 @@
 </template>
 <script>
 import { confirm_dialog } from '@/common/confirm_dialog.mixins'
-import { a11y } from '@/common/a11y.mixins'
 
 export default {
     name: 'ServerRoomsizePresetsDialog',
 
-    mixins: [confirm_dialog, a11y],
+    mixins: [confirm_dialog],
 
     props: {
         DialogVisible: Boolean,
@@ -242,10 +236,10 @@ export default {
         },
 
         openInvalidFieldset(index) {
-            let expanded = this.$refs.fieldsets[index].getAttribute('aria-expanded');
-            if (expanded == 'false') {
-                this.$refs.fieldsets[index].click();
-            }
+            const fieldset = this.$refs.fieldsets[index];
+            fieldset.classList.remove('collapsed');
+            fieldset.querySelector(':scope > legend > button.fieldset-toggle')
+                ?.setAttribute('aria-expanded', 'true');
         }
     },
 

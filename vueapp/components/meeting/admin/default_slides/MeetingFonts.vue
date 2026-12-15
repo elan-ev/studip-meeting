@@ -1,13 +1,7 @@
 <template>
-    <fieldset class="collapsable">
-        <legend
-            tabindex="0"
-            role="button"
-            :aria-label="$gettext('Schriftarten')"
-            aria-expanded="true"
-            v-on="fieldsetHandlers"
-        >
-            {{ $gettext('Schriftarten') }}
+    <fieldset v-studip-ready class="collapsable">
+        <legend>
+            <span>{{ $gettext('Schriftarten') }}</span>
         </legend>
         <table v-if="font" class="default collapsable meetings-default-slides-settings">
             <thead>
@@ -71,7 +65,6 @@
 
 <script>
 import { mapGetters } from "vuex";
-import { a11y } from '@/common/a11y.mixins'
 
 import {
     DEFAULT_SLIDE_FONT_READ,
@@ -83,7 +76,6 @@ import {
 
 export default {
     name: 'meeting-fonts',
-    mixins: [a11y],
     data() {
         return {
             showDeleteConfirmDialog: false,
